@@ -9,6 +9,11 @@ const app = new App({
   
     });
 (async () => {
-    await app.start(process.env.PORT || 3000);
+    await app.start(process.env.PORT || 3167);
+    app.event("member_joined_channel",async({event,say}) =>{
+        if (event.channel == process.env.SLACK_CHANNEL){
+            await say(`Welcome <@${event.user}> to the #HackaMeter channel!`)
+        }
+    })
     app.logger.info("Slack bot booted")
 })();
