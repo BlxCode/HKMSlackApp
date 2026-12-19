@@ -63,7 +63,7 @@ const app = new App({
       if(data.error) {
         await respond(`Error: ${data.error}`);
       } else {
-        await respond(`User ${data.userIdToFetch} has ${data.points} points.`);
+        await respond(`User ${data.userId} has ${data.points} points.`);
       }
 
     });
